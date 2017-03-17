@@ -1,0 +1,34 @@
+_**WORK IN PROGESS**_
+
+
+----
+
+## intro
+
+* rack app is on https://example.com
+* wordpress blog is on http://blog.example.com (not https)
+* rack-reverse-proxy is being used to stream the blog through https://example.com/blog
+
+## in rack app
+
+this example is for Rails, but you can easily adapt it to a general rack app
+
+```ruby
+config.middleware.insert(0, Rack::ReverseProxy) do
+  reverse_proxy_options preserve_host: false, replace_response_host: true
+  if Rails.env.production? or Rails.env.staging?
+    reverse_proxy_options force_ssl: true, replace_response_host: true
+  end
+  reverse_proxy /^\/blog(\/?.*)$/, 'http://blog.example.com/blog$1'
+end
+```
+
+## on wordpress server
+
+if apache or nginx root is /var/www, install wordpress in /var/www/blog
+
+```sql
+update wp_options set option_value = "https://example.to/blog" where option_name = "home" or option_name = "siteurl";
+```
+
+you might need to install this plugin: https://wordpress.org/plugins/ssl-insecure-content-fixer/
