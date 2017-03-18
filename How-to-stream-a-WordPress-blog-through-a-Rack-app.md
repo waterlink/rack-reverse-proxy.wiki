@@ -1,8 +1,3 @@
-_**WORK IN PROGESS**_
-
-
-----
-
 ## intro
 
 * rack app is on https://example.com
