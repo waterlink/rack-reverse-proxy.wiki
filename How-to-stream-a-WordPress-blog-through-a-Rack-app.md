@@ -27,3 +27,27 @@ update wp_options set option_value = "https://example.to/blog" where option_name
 ```
 
 you might need to install this plugin: https://wordpress.org/plugins/ssl-insecure-content-fixer/
+
+/etc/apache2/sites-enabled/000-default.conf
+
+```
+<VirtualHost *:80>
+  Redirect 404 /
+  ErrorDocument 404 "Page Not Found"
+</VirtualHost>
+
+<VirtualHost *:80>
+  ServerName example.com
+  ServerAdmin webmaster@localhost
+  DocumentRoot /var/www/html
+
+  <Directory /var/www/html/>
+      Options FollowSymLinks
+      AllowOverride All
+      Require all granted
+  </Directory>
+
+  ErrorLog ${APACHE_LOG_DIR}/error.log
+  CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+```
