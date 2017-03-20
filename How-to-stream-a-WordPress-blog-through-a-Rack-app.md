@@ -37,7 +37,7 @@ you might need to install this plugin: https://wordpress.org/plugins/ssl-insecur
 </VirtualHost>
 
 <VirtualHost *:80>
-  ServerName example.com
+  ServerName example.com # the server identifies as example.com and expects that in the HOST header, but example.com DNS points to heroku
   ServerAdmin webmaster@localhost
   DocumentRoot /var/www/html
 
