@@ -23,7 +23,7 @@ end
 if apache or nginx root is /var/www/html, install wordpress in /var/www/html/blog
 
 ```sql
-update wp_options set option_value = "https://example.to/blog" where option_name = "home" or option_name = "siteurl";
+update wp_options set option_value = "https://example.com/blog" where option_name = "home" or option_name = "siteurl";
 ```
 
 you might need to install this plugin: https://wordpress.org/plugins/ssl-insecure-content-fixer/
