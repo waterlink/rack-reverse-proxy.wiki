@@ -1,4 +1,4 @@
-# Vagrantfile
+## Vagrantfile
 
 ```ruby
 Vagrant.configure("2") do |config|
@@ -9,3 +9,18 @@ Vagrant.configure("2") do |config|
   SHELL
 end
 ```
+
+## create and sign into box
+
+```console
+vagrant up
+vagrant ssh
+```
+
+## run tests
+
+```console
+rake
+```
+
+## 🎉 
