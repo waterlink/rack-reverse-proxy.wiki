@@ -6,11 +6,13 @@
 
 ## in rack app
 
+using rack-reverse-proxy 1.0 (unreleased as of this writing. this was done using a4f28a6).
+
 this example is for Rails, but you can easily adapt it to a general rack app
 
 ```ruby
 config.middleware.insert(0, Rack::ReverseProxy) do
-  reverse_proxy_options preserve_host: false, replace_response_host: true
+  reverse_proxy_options preserve_host: false
   if Rails.env.production? or Rails.env.staging?
     reverse_proxy_options force_ssl: true, replace_response_host: true
   end
